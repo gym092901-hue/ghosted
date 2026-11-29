@@ -10,7 +10,20 @@ Built for **Kiroween 2026** — **Costume Contest** category.
 
 [**▶ Open the house**](https://gym092901-hue.github.io/ghosted/) · MIT licensed · zero dependencies · no build step
 
-<!-- After the live URL is up, capture screenshots/gateway.png, screenshots/ledger-restless.png and screenshots/ledger-vengeful.png from it and insert them here as: ![GHOSTED at level 4](screenshots/ledger-vengeful.png) -->
+![The gateway: one candle, one wordmark, one way in](screenshots/gateway.png)
+
+## Screens
+
+All four were captured from the live URL above at 1920×993, on a fresh ledger.
+
+![RESTLESS — night 2, both tasks have moved into the margin](screenshots/ledger-restless.png)
+
+![VENGEFUL — 12 nights, the house is wide awake](screenshots/ledger-vengeful.png)
+
+![Four stages side by side after "summon a haunt"](screenshots/ledger-stages.png)
+
+*"Summon a haunt" drops three abandoned tasks in at different ages, so the
+whole ladder — RESTLESS, POSSESSED, VENGEFUL — can be seen in one screen.*
 
 ---
 
@@ -59,8 +72,22 @@ python3 -m http.server 8080
 # open http://localhost:8080
 ```
 
-No install, no build, no environment variables. Any static host works; the
-deployed copy is GitHub Pages serving `main` from the repository root.
+No install, no build, no environment variables. Any static host works.
+
+## Deployment
+
+The live copy is GitHub Pages, served from the `gh-pages` branch at its root.
+`main` stays the development branch; `tools/publish.sh` mirrors it onto
+`gh-pages` and prints the URL to check:
+
+```bash
+git push origin main          # work as usual
+bash tools/publish.sh         # publish what is on main
+```
+
+The branch is a plain copy of `main` — no build step, no generated files — so a
+fresh clone at either branch runs as-is. The repository root also carries an
+empty `.nojekyll`, which keeps Pages from running Jekyll over `assets/`.
 
 ## Repository map
 
