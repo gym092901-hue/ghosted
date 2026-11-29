@@ -22,6 +22,15 @@ if ! git diff --quiet || ! git diff --cached --quiet; then
 fi
 
 git fetch -q "$REMOTE"
+
+if git rev-parse --verify -q "$REMOTE/main" >/dev/null; then
+  if [ "$(git rev-parse HEAD)" != "$(git rev-parse "$REMOTE/main")" ]; then
+    git push "$REMOTE" main
+  fi
+else
+  git push -u "$REMOTE" main
+fi
+
 if git rev-parse --verify -q "$REMOTE/$BRANCH" >/dev/null; then
   if [ "$(git rev-parse HEAD)" = "$(git rev-parse "$REMOTE/$BRANCH")" ]; then
     echo "= $BRANCH already matches main at $(git rev-parse --short HEAD)"
