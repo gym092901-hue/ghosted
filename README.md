@@ -10,7 +10,7 @@ Built for **Kiroween 2026** — **Costume Contest** category.
 
 [**▶ Open the house**](https://gym092901-hue.github.io/ghosted/) · MIT licensed · zero dependencies · no build step
 
-![GHOSTED — the ledger at level 4, VENGEFUL](screenshots/ledger-vengeful.png)
+<!-- After the live URL is up, capture screenshots/gateway.png, screenshots/ledger-restless.png and screenshots/ledger-vengeful.png from it and insert them here as: ![GHOSTED at level 4](screenshots/ledger-vengeful.png) -->
 
 ---
 
