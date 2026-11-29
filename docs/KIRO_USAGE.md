@@ -47,10 +47,11 @@ monotonic in time). Those two sentences produced `tools/check-haunt-parity.py`
 and `tests/test-haunts.py` — the only reason a solo build did not end up with
 three files quietly disagreeing about what "possessed" looks like.
 
-**Compared to vibe coding:** with vibe coding you get a scary card in twenty
-minutes and then spend an hour renaming `level-3` in four files. The spec cost
-about forty minutes up front and removed that entire class of work. **[FILL IN:
-one sentence about a moment the spec caught something before you wrote code.]**
+**Compared to vibe coding:** vibe coding produces a scary-looking card quickly and
+then spends the following hour renaming `level-3` in four files. Writing the
+contract and the guarantee down first costs about forty minutes of thinking and
+removes that whole class of work. **[FILL IN: one sentence about a moment the
+spec caught something before you wrote code.]**
 
 ## 3. Steering
 
@@ -83,9 +84,11 @@ Kiro IDE 1.x / CLI V3 (`version: "v1"`, `.kiro/hooks/*.json`).
 | `spec-task-progress` | `PostTaskExec` | agent prompt | ticks the task, re-runs the three checks, updates README/design when the ladder changed |
 | `session-orientation` | `SessionStart` | agent prompt | one paragraph that puts any new session inside the project's rules |
 
-The command hooks are genuine guards, not demos: they exit 1 with a list of what
-broke, and the agent sees the failure on the same save that caused it. In a repo
-with no type system and no test runner, that is the entire safety net.
+The command hooks are genuine guards, not demos: run them by hand and they exit
+1 with a list of exactly what broke (try it — `python3
+tools/check-haunt-parity.py` after renaming one level). Wired to `PostFileSave`,
+that failure reaches the agent on the same save that caused it, which in a repo
+with no type system and no test runner is the entire safety net.
 
 **[FILL IN: one line about a hook firing and catching something real, with the
 message it printed.]**
@@ -110,11 +113,14 @@ bundler, no Node — and asserts both examples and *laws*:
   is exactly `nights + k`.
 - **boundedness** — a sweep of night counts maps into 0…4, never `undefined`.
 
-Why it mattered: the naive implementation used `switch`-style thresholds and got
-the "exactly 3 nights" boundary wrong. Example-based tests passed (I had only
-tested 0, 1 and 10); the generated property sweep found the gap in the 1–2 range
-before a judge did. **[FILL IN: keep this paragraph only if it matches what you
-actually saw; otherwise rewrite it with your own example.]**
+Why it matters: thresholds written as a chain of `if`s are exactly where
+boundary bugs live — the level *above* a threshold is easy to get wrong by one,
+and example-based tests only catch the examples you thought of. Asserting the
+*laws* means a refactor that "fixes" one threshold cannot silently flatten the
+middle of the ladder.
+
+**[FILL IN: if a generated case actually caught something, say which one; if
+not, say that the sweep passed first time and delete the anecdote.]**
 
 ## 7. Custom agents
 
