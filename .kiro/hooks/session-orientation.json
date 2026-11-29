@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "session-orientation",
+      "description": "Start every session knowing what this house is: read the steering, run the three checks, and do not touch the level ladder without the parity script.",
+      "enabled": true,
+      "trigger": "SessionStart",
+      "action": {
+        "type": "agent",
+        "prompt": "You are working on GHOSTED, a zero-dependency static to-do list whose interface decays with neglect (Kiroween 2026, Costume Contest). Before proposing changes: read `.kiro/steering/product.md`, `tech.md`, `structure.md` and `haunt-contract.md`; run `python3 tools/check-haunt-parity.py`, `python3 tools/check-a11y.py` and `python3 tests/test-haunts.py`. Do not add dependencies or a build step. Any change to the five haunt levels must update haunts.js, haunts.css, ui.js and audio.js together."
+      }
+    }
+  ]
+}

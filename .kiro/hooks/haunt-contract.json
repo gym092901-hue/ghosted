@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "haunt-contract-parity",
+      "description": "Every time a stylesheet or module is saved, prove that all five haunt levels still exist in haunts.js, haunts.css (card and body), ui.js and audio.js. This is the check that keeps the costume from tearing.",
+      "enabled": true,
+      "trigger": "PostFileSave",
+      "matcher": "^assets/(css|js)/.*\\.(css|js)$",
+      "action": {
+        "type": "command",
+        "command": "python3 tools/check-haunt-parity.py"
+      },
+      "timeout": 20
+    }
+  ]
+}

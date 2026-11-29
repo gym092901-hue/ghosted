@@ -1,0 +1,28 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "wiring-and-a11y-guard",
+      "description": "After any change to the page or a module, re-check that every id main.js reaches for still exists, that every control has an accessible name, and that the live region survived. A static app fails silently without this.",
+      "enabled": true,
+      "trigger": "PostFileSave",
+      "matcher": "^(index\\.html|assets/js/.*\\.js)$",
+      "action": {
+        "type": "command",
+        "command": "python3 tools/check-a11y.py"
+      },
+      "timeout": 20
+    },
+    {
+      "name": "keep-kiro-tracked",
+      "description": "The Kiroween rules disqualify a repository whose .kiro directory is git-ignored. Whenever .gitignore changes, ask the agent to verify.",
+      "enabled": true,
+      "trigger": "PostFileSave",
+      "matcher": "\\.gitignore$",
+      "action": {
+        "type": "agent",
+        "prompt": "The .gitignore was just edited. Read it and confirm it does not exclude `.kiro/` or any of its subfolders — the Kiroween 2026 submission rules say an ignored .kiro directory can disqualify the project. If .kiro is ignored, fix the file and say so."
+      }
+    }
+  ]
+}

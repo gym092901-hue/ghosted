@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GHOSTED — a to-do list that haunts you</title>
+  <meta name="description" content="GHOSTED is a to-do list that haunts you. Every task you neglect grows restless, stirs, and finally comes for you. Finish it, and the ghost is released." />
+  <meta name="theme-color" content="#0a0709" />
+  <meta property="og:title" content="GHOSTED — a to-do list that haunts you" />
+  <meta property="og:description" content="Every task you neglect comes back. A haunted to-do list built with Kiro for Kiroween 2026." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Pirata+One&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <link rel="stylesheet" href="assets/css/haunts.css" />
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body data-haunt="0">
+  <a class="skip-link" href="#ledgerTitle">Skip to the ledger</a>
+
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__moon"></div>
+    <svg class="branches" viewBox="0 0 600 400" preserveAspectRatio="xMinYMin meet">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M-20 400 C 60 330, 90 300, 120 250 C 140 215, 150 190, 190 165" stroke-width="9" />
+        <path d="M120 250 C 170 245, 205 225, 240 195" stroke-width="5" />
+        <path d="M92 305 C 130 320, 175 318, 215 300" stroke-width="4" />
+        <path d="M190 165 C 215 150, 235 130, 245 100" stroke-width="3.5" />
+        <path d="M150 210 C 165 185, 172 160, 168 130" stroke-width="3" />
+        <path d="M240 195 C 275 190, 300 175, 320 150" stroke-width="2.5" />
+      </g>
+    </svg>
+    <div class="atmosphere__fog"></div>
+    <div class="atmosphere__grain"></div>
+    <div class="atmosphere__vignette"></div>
+    <canvas class="dust" id="dust" width="1600" height="900"></canvas>
+  </div>
+
+  <!-- ───────────────────────── gateway ───────────────────────── -->
+  <section class="gate" id="gate" aria-labelledby="gateTitle">
+    <div class="candle candle--gate" data-burn="0">
+      <span class="candle__halo"></span>
+      <span class="candle__flame"></span>
+      <span class="candle__wick"></span>
+      <span class="candle__wax"></span>
+      <span class="candle__drip candle__drip--a"></span>
+      <span class="candle__drip candle__drip--b"></span>
+    </div>
+
+    <h1 class="wordmark" id="gateTitle">Ghosted</h1>
+    <p class="gate__tag">A to-do list that haunts you.</p>
+    <p class="gate__lede">
+      Nothing you put off is ever really forgotten.<br />
+      It waits in the dark, and it remembers your name.
+    </p>
+
+    <button class="btn btn--light" id="lightBtn" type="button">
+      <span class="btn__flame" aria-hidden="true"></span>
+      Light the candle
+    </button>
+    <p class="gate__hint">Sound on · headphones recommended</p>
+
+    <p class="gate__note" id="gateNote" hidden>
+      The candle is lit. Your ledger is waiting below.
+      <button class="linkish" id="enterBtn" type="button">Enter the house</button>
+    </p>
+  </section>
+
+  <!-- ───────────────────────── the house ───────────────────────── -->
+  <div class="app" id="app" hidden>
+    <header class="topbar">
+      <p class="topbar__brand">
+        <span class="topbar__mark">Ghosted</span>
+        <span class="topbar__night">night <span id="nightNum">1</span></span>
+      </p>
+      <div class="topbar__actions">
+        <button class="chip" id="soundBtn" type="button" aria-pressed="true">
+          <span class="chip__dot" aria-hidden="true"></span>
+          <span id="soundLabel">sound on</span>
+        </button>
+        <button class="chip chip--wind" id="windBtn" type="button" title="Force another night to pass">
+          <span aria-hidden="true">🌙</span> wind the clock
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="ledger">
+        <h2 class="ledger__title" id="ledgerTitle">The Ledger</h2>
+
+        <form class="add" id="addForm" autocomplete="off">
+          <label class="visually-hidden" for="taskInput">What are you avoiding?</label>
+          <input
+            class="add__input"
+            id="taskInput"
+            name="task"
+            type="text"
+            maxlength="140"
+            placeholder="What are you avoiding?"
+            spellcheck="false"
+          />
+          <button class="btn btn--blood" type="submit">Sign it in blood</button>
+        </form>
+        <p class="add__hint" aria-hidden="true">Enter to commit it to the house. It will not forget.</p>
+
+        <ul class="tasks" id="taskList" role="list"></ul>
+
+        <div class="empty" id="empty" hidden>
+          <p class="empty__line">The house is quiet.</p>
+          <p class="empty__sub">For now.</p>
+          <button class="linkish" id="seedBtn" type="button">Summon three abandoned tasks</button>
+        </div>
+
+        <p class="ledger__status" id="ledgerStatus" aria-live="polite"></p>
+      </section>
+
+      <aside class="report" aria-labelledby="reportTitle">
+        <h2 class="report__title" id="reportTitle">Séance Report</h2>
+
+        <div class="stat">
+          <p class="stat__label">Souls released</p>
+          <p class="stat__value" id="soulCount">0</p>
+          <p class="stat__sub" id="buryCount">0 buried alive</p>
+        </div>
+
+        <div class="haunt">
+          <p class="stat__label">Haunt index</p>
+          <div class="haunt__meter" id="hauntMeter" role="img" aria-label="Haunt level: dormant"></div>
+          <p class="haunt__caption" id="hauntCaption">DORMANT — the house is asleep</p>
+        </div>
+
+        <div class="legend">
+          <p class="stat__label">Stages of neglect</p>
+          <ol class="legend__list" id="legendList"></ol>
+        </div>
+
+        <blockquote class="whisper" id="whisper">
+          <p>“Write something down. I dare you.”</p>
+        </blockquote>
+      </aside>
+    </main>
+
+    <div class="candle candle--corner" aria-hidden="true">
+      <span class="candle__halo"></span>
+      <span class="candle__flame"></span>
+      <span class="candle__wick"></span>
+      <span class="candle__wax"></span>
+      <span class="candle__drip candle__drip--a"></span>
+      <span class="candle__drip candle__drip--b"></span>
+    </div>
+
+    <footer class="foot">
+      <p class="foot__left">
+        Built for <strong>Kiroween 2026</strong> · Costume Contest · MIT
+      </p>
+      <nav class="foot__right" aria-label="Housekeeping">
+        <button class="linkish" id="seedBtnFoot" type="button">summon a haunt</button>
+        <span aria-hidden="true">·</span>
+        <button class="linkish" id="resetBtn" type="button">burn the ledger</button>
+      </nav>
+    </footer>
+  </div>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">GHOSTED needs JavaScript. The ghosts are made of it.</p>
+  </noscript>
+</body>
+</html>

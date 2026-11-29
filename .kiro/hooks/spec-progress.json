@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "spec-task-progress",
+      "description": "When a spec task finishes, make the spec tell the truth: tick the task, note the artifact it produced, and re-run the checks before moving on.",
+      "enabled": true,
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "agent",
+        "prompt": "A task from `.kiro/specs/ghosted-mvp/tasks.md` just finished. Do three things: (1) tick that task in tasks.md if the artifact it names now exists; (2) run `python3 tools/check-haunt-parity.py`, `python3 tools/check-a11y.py` and `python3 tests/test-haunts.py`, and fix any failure before continuing; (3) if the change altered the haunt ladder, the copy or the layout, update `README.md` and `.kiro/specs/ghosted-mvp/design.md` in the same pass."
+      }
+    }
+  ]
+}

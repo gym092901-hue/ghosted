@@ -1,0 +1,488 @@
+/* ============================================================
+   GHOSTED — the haunting: how neglect looks, level by level
+   Level contract: .task[data-haunt="0..4"] and body[data-haunt="0..4"]
+   (see assets/js/haunts.js — tools/check-haunt-parity.py keeps these in sync)
+   ============================================================ */
+
+/* pieces that haunt a card ------------------------------------------------ */
+
+.task__web {
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  color: rgba(216, 224, 235, 0.42);
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.8));
+}
+
+.task__web--tl {
+  top: -6px;
+  left: -6px;
+}
+
+.task__web--br {
+  right: -6px;
+  bottom: -6px;
+  transform: rotate(180deg);
+}
+
+.task__ghost {
+  position: absolute;
+  right: 4.2rem;
+  top: 50%;
+  width: 74px;
+  height: 84px;
+  transform: translateY(-46%);
+  color: rgba(200, 214, 236, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  filter: blur(0.4px) drop-shadow(0 0 16px rgba(160, 200, 255, 0.35));
+  transition: opacity 1.2s ease;
+}
+
+.task__eyes {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  gap: 7px;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  pointer-events: none;
+}
+
+.task__eyes span {
+  width: 7px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ff3b3b;
+  box-shadow: 0 0 12px 2px rgba(255, 40, 40, 0.85);
+  animation: blink 6.5s infinite;
+}
+
+.task__eyes span:last-child {
+  animation-delay: 0.12s;
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.08);
+  }
+  96% {
+    transform: scaleY(1);
+  }
+}
+
+.task__scratch {
+  position: absolute;
+  left: 2.1rem;
+  right: 4.5rem;
+  bottom: 14px;
+  height: 26px;
+  color: rgba(200, 70, 70, 0.5);
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+
+.task__fog {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 140% at 10% 100%, rgba(140, 170, 210, 0.14), transparent 62%);
+  transition: opacity 1.4s ease;
+}
+
+.task__glitch {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, rgba(255, 32, 32, 0.14), transparent 30%, transparent 70%, rgba(70, 140, 255, 0.12));
+  mix-blend-mode: screen;
+}
+
+/* level 0 — dormant ------------------------------------------------------- */
+
+.task[data-haunt="0"] {
+  --stage-color: #6f685e;
+}
+
+/* level 1 — restless ----------------------------------------------------- */
+
+.task[data-haunt="1"] {
+  --tilt: -0.15deg;
+  --stage-color: #9aa08f;
+  --seg-a: #4d5c58;
+  --seg-b: #2c3733;
+  --seg-glow: rgba(143, 227, 192, 0.35);
+}
+
+.task[data-haunt="1"] .task__web {
+  opacity: 0.35;
+}
+
+.task[data-haunt="1"] .task__fog {
+  opacity: 0.55;
+}
+
+.task[data-haunt="1"] .task__paper {
+  animation: restless-hum 7s ease-in-out infinite;
+}
+
+@keyframes restless-hum {
+  0%,
+  100% {
+    box-shadow: 0 22px 34px -28px #000, inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+  48% {
+    box-shadow: 0 22px 34px -28px #000, inset 0 0 24px rgba(120, 160, 180, 0.07);
+  }
+  52% {
+    box-shadow: 0 22px 34px -28px #000, inset 0 0 30px rgba(120, 160, 180, 0.1);
+  }
+}
+
+/* level 2 — stirring ----------------------------------------------------- */
+
+.task[data-haunt="2"] {
+  --tilt: 0.25deg;
+  --stage-color: #c9a86b;
+  --seg-a: #8a6a2e;
+  --seg-b: #4a3818;
+  --seg-glow: rgba(201, 168, 107, 0.45);
+}
+
+.task[data-haunt="2"] .task__web {
+  opacity: 0.72;
+}
+
+.task[data-haunt="2"] .task__web--br {
+  opacity: 0.45;
+}
+
+.task[data-haunt="2"] .task__ghost {
+  opacity: 0.16;
+  animation: ghost-drift 19s ease-in-out infinite alternate;
+}
+
+.task[data-haunt="2"] .task__fog {
+  opacity: 0.85;
+}
+
+.task[data-haunt="2"] .task__whisper {
+  height: auto;
+  opacity: 0.55;
+  color: rgba(201, 168, 107, 0.72);
+}
+
+.task[data-haunt="2"] .task__paper {
+  border-color: rgba(201, 168, 107, 0.2);
+}
+
+@keyframes ghost-drift {
+  from {
+    transform: translateY(-46%) translateX(6px) rotate(-1deg);
+  }
+  to {
+    transform: translateY(-54%) translateX(-16px) rotate(1.5deg);
+  }
+}
+
+/* level 3 — possessed ---------------------------------------------------- */
+
+.task[data-haunt="3"] {
+  --tilt: -0.45deg;
+  --stage-color: #d4713f;
+  --seg-a: #b04a20;
+  --seg-b: #5c1f10;
+  --seg-glow: rgba(212, 113, 63, 0.55);
+}
+
+.task[data-haunt="3"] .task__web {
+  opacity: 0.85;
+}
+
+.task[data-haunt="3"] .task__web--br {
+  opacity: 0.7;
+}
+
+.task[data-haunt="3"] .task__ghost {
+  opacity: 0.32;
+  animation: ghost-drift 11s ease-in-out infinite alternate;
+}
+
+.task[data-haunt="3"] .task__eyes {
+  opacity: 0.9;
+}
+
+.task[data-haunt="3"] .task__scratch {
+  opacity: 0.75;
+}
+
+.task[data-haunt="3"] .task__fog {
+  opacity: 1;
+}
+
+.task[data-haunt="3"] .task__whisper {
+  height: auto;
+  opacity: 1;
+  color: rgba(214, 116, 92, 0.95);
+  letter-spacing: 0.01em;
+}
+
+.task[data-haunt="3"] .task__paper {
+  border-color: rgba(168, 38, 44, 0.35);
+  background:
+    linear-gradient(180deg, rgba(255, 120, 80, 0.045), transparent 46%),
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(236, 229, 211, 0.05) 27px 28px),
+    linear-gradient(158deg, #201519 0%, #170f14 48%, #110c10 100%);
+  box-shadow: 0 26px 40px -30px #000, inset 0 0 40px rgba(120, 20, 24, 0.18);
+  animation: possessed-breathe 4.6s ease-in-out infinite;
+}
+
+.task[data-haunt="3"] .task__text {
+  text-shadow: 0 0 18px rgba(255, 120, 80, 0.18);
+}
+
+@keyframes possessed-breathe {
+  0%,
+  100% {
+    box-shadow: 0 26px 40px -30px #000, inset 0 0 34px rgba(120, 20, 24, 0.14);
+  }
+  50% {
+    box-shadow: 0 26px 40px -30px #000, inset 0 0 54px rgba(150, 24, 28, 0.26);
+  }
+}
+
+/* level 4 — vengeful ----------------------------------------------------- */
+
+.task[data-haunt="4"] {
+  --tilt: 0.6deg;
+  --stage-color: #ff5a52;
+  --seg-a: #c01820;
+  --seg-b: #5d0308;
+  --seg-glow: rgba(255, 60, 60, 0.65);
+}
+
+.task[data-haunt="4"] .task__web {
+  opacity: 1;
+  color: rgba(255, 120, 120, 0.35);
+}
+
+.task[data-haunt="4"] .task__web--br {
+  opacity: 0.9;
+}
+
+.task[data-haunt="4"] .task__ghost {
+  opacity: 0.5;
+  color: rgba(255, 210, 210, 0.65);
+  filter: blur(0.6px) drop-shadow(0 0 22px rgba(255, 60, 60, 0.55));
+  animation: ghost-lunge 7s ease-in-out infinite alternate;
+}
+
+.task[data-haunt="4"] .task__eyes {
+  opacity: 1;
+}
+
+.task[data-haunt="4"] .task__eyes span {
+  background: #ff2020;
+  box-shadow: 0 0 18px 4px rgba(255, 30, 30, 0.9);
+}
+
+.task[data-haunt="4"] .task__scratch {
+  opacity: 1;
+  color: rgba(255, 60, 60, 0.7);
+}
+
+.task[data-haunt="4"] .task__fog {
+  opacity: 1;
+  background: radial-gradient(70% 140% at 8% 100%, rgba(255, 70, 60, 0.14), transparent 60%);
+}
+
+.task[data-haunt="4"] .task__glitch {
+  opacity: 1;
+  animation: glitch-scan 3.4s steps(2) infinite;
+}
+
+.task[data-haunt="4"] .task__whisper {
+  height: auto;
+  opacity: 1;
+  color: #ff5f57;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  animation: whisper-pulse 3.2s ease-in-out infinite;
+}
+
+.task[data-haunt="4"] .task__paper {
+  border-color: rgba(255, 60, 60, 0.45);
+  background:
+    linear-gradient(180deg, rgba(255, 60, 40, 0.07), transparent 50%),
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(255, 90, 80, 0.07) 27px 28px),
+    linear-gradient(158deg, #241316 0%, #180c11 50%, #0f070a 100%);
+  box-shadow: 0 30px 46px -30px #000, inset 0 0 60px rgba(160, 10, 14, 0.28);
+  animation: vengeful-tremble 0.42s ease-in-out infinite;
+}
+
+.task[data-haunt="4"] .task__text {
+  color: #ffe4dc;
+  text-shadow: 0 0 22px rgba(255, 60, 40, 0.35);
+}
+
+.task[data-haunt="4"] .task__exorcise {
+  border-color: rgba(255, 90, 80, 0.5);
+  color: #ffd9cf;
+  box-shadow: 0 0 22px -8px rgba(255, 60, 40, 0.9);
+}
+
+@keyframes ghost-lunge {
+  from {
+    transform: translateY(-44%) translateX(10px) scale(0.94);
+  }
+  to {
+    transform: translateY(-52%) translateX(-26px) scale(1.06);
+  }
+}
+
+@keyframes glitch-scan {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  33% {
+    transform: translateY(-3px);
+    opacity: 0.9;
+  }
+  66% {
+    transform: translateY(4px);
+    opacity: 0.4;
+  }
+}
+
+@keyframes whisper-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes vengeful-tremble {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(-0.7px, 0.4px, 0) rotate(-0.12deg);
+  }
+  50% {
+    transform: translate3d(0.6px, -0.5px, 0) rotate(0.1deg);
+  }
+  75% {
+    transform: translate3d(-0.4px, -0.3px, 0) rotate(0.05deg);
+  }
+}
+
+/* the house itself reacts ------------------------------------------------ */
+
+body[data-haunt="1"] .atmosphere__vignette {
+  background:
+    radial-gradient(110% 88% at 50% 42%, transparent 30%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.86) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, transparent 18%, transparent 76%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+body[data-haunt="2"] .atmosphere__vignette {
+  background:
+    radial-gradient(104% 84% at 50% 42%, transparent 24%, rgba(0, 0, 0, 0.56) 68%, rgba(0, 0, 0, 0.9) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 18%, transparent 74%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+body[data-haunt="3"] .atmosphere__vignette {
+  background:
+    radial-gradient(96% 80% at 50% 42%, transparent 18%, rgba(0, 0, 0, 0.62) 64%, rgba(0, 0, 0, 0.94) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 16%, transparent 72%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+body[data-haunt="3"] .atmosphere {
+  background:
+    radial-gradient(1200px 800px at 76% -12%, rgba(150, 170, 220, 0.1), transparent 62%),
+    radial-gradient(900px 700px at 8% 8%, rgba(96, 30, 44, 0.28), transparent 70%),
+    linear-gradient(180deg, #0b070c 0%, #08050a 55%, #050306 100%);
+}
+
+body[data-haunt="4"] .atmosphere__vignette {
+  background:
+    radial-gradient(88% 76% at 50% 42%, transparent 12%, rgba(0, 0, 0, 0.68) 60%, rgba(0, 0, 0, 0.97) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, transparent 14%, transparent 68%, rgba(0, 0, 0, 0.9) 100%);
+}
+
+body[data-haunt="4"] .atmosphere {
+  background:
+    radial-gradient(1200px 800px at 76% -12%, rgba(150, 170, 220, 0.06), transparent 62%),
+    radial-gradient(900px 700px at 8% 8%, rgba(120, 20, 30, 0.35), transparent 70%),
+    linear-gradient(180deg, #0c0509 0%, #080306 55%, #040205 100%);
+  animation: house-breathe 8s ease-in-out infinite;
+}
+
+body[data-haunt="4"] .atmosphere__grain {
+  opacity: 0.085;
+}
+
+@keyframes house-breathe {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(0.9);
+  }
+}
+
+/* a night passes — the house shudders ------------------------------------ */
+
+.house-shudder {
+  animation: shake-house 0.6s ease-in-out;
+}
+
+/* exorcism beats every haunted idle animation, at any level ----------------- */
+
+.task.is-exorcising .task__paper {
+  animation: burn-away 0.85s cubic-bezier(0.4, 0, 0.6, 1) forwards !important;
+}
+
+@media (max-width: 980px) {
+  .candle--corner {
+    display: none;
+  }
+}
+
+/* the last candle burns out ---------------------------------------------- */
+
+body.is-dawn .atmosphere__moon {
+  opacity: 0.75;
+  filter: blur(1px) saturate(0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task[data-haunt] .task__paper,
+  .task[data-haunt] .task__ghost,
+  .task[data-haunt] .task__glitch {
+    animation: none !important;
+  }
+}

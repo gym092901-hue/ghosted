@@ -1,0 +1,14 @@
+# GHOSTED is a zero-dependency static site: there is nothing to build.
+# .kiro/ is deliberately NOT ignored — the Kiro specs, hooks and steering are
+# part of the project and must ship with it.
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# local preview
+.serve/
+*.log
