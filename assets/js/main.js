@@ -8,7 +8,7 @@
 import { load, save, clear, newState, makeId } from "./storage.js";
 import { HauntAudio } from "./audio.js";
 import { Dust } from "./particles.js";
-import { LEVELS, NIGHT_MS, houseLevel, levelFor, whisperFor } from "./haunts.js";
+import { NIGHT_MS, houseLevel, levelFor, whisperFor } from "./haunts.js";
 import { buildLegend, buildMeter, renderTasks, renderHouse, setWhisper, toast } from "./ui.js";
 
 const refs = {
@@ -58,11 +58,6 @@ function refresh({ saveState = true } = {}) {
   dust.setLevel(level);
   document.body.classList.toggle("is-dawn", state.tasks.length === 0 && state.souls > 0);
   if (saveState) save(state);
-}
-
-function touchTask(task) {
-  task.lastTouchedAt = Date.now();
-  task.winds = 0;
 }
 
 function addTask(text, { nights = 0, silent = false } = {}) {

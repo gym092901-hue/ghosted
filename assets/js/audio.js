@@ -33,8 +33,13 @@ export class HauntAudio {
 
     if (!this.ctx) {
       const Ctx = window.AudioContext || window.webkitAudioContext;
-      this.ctx = new Ctx();
-      this._build();
+      try {
+        this.ctx = new Ctx();
+        this._build();
+      } catch {
+        this.ctx = null;
+        return false;
+      }
     }
 
     try {

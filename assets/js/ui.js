@@ -12,6 +12,7 @@ import {
   houseLevel,
   whisperFor,
   formatNights,
+  nightCount,
 } from "./haunts.js";
 
 const WEB_SVG = `
@@ -187,7 +188,6 @@ export function renderTasks(container, tasks, now) {
 export function renderHouse(refs, state, now) {
   const level = houseLevel(state.tasks, now);
   document.body.dataset.haunt = String(level);
-  document.body.style.setProperty("--house-level", String(level));
 
   // the candle burns down as the house gets angrier
   const burn = 1 - level * 0.11;
@@ -210,7 +210,7 @@ export function renderHouse(refs, state, now) {
   refs.hauntCaption.textContent = caption;
   refs.hauntCaption.style.setProperty("--stage-color", LEVELS[level].color);
 
-  refs.nightNum.textContent = String(nightNumber(state, now));
+  refs.nightNum.textContent = String(nightCount(state, now));
 
   // status line
   if (state.tasks.length === 0) {
@@ -230,13 +230,6 @@ export function renderHouse(refs, state, now) {
 
   refs.empty.hidden = state.tasks.length > 0;
   return level;
-}
-
-function nightNumber(state, now) {
-  const day = 24 * 60 * 60 * 1000;
-  const start = Number.isFinite(state.startedAt) ? state.startedAt : now;
-  const days = Math.max(0, Math.floor((now - start) / day));
-  return 1 + days + Math.max(0, state.winds || 0);
 }
 
 /* ── the whisper in the report ────────────────────────────────────────── */
