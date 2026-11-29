@@ -194,6 +194,13 @@ labels, one live region, no inline handlers, and that every `getElementById` in
 covers desktop, 375 px, keyboard-only, reduced motion, muted, offline and a
 cold storage reset.
 
+**DOM smoke test** (`tests/test-dom-smoke.py`) — the six modules are concatenated,
+run in QuickJS against a ~150-line DOM shim and driven through the real event
+handlers: boot, add, five levels via wind, exorcise, undo, bury, summon, burn,
+mute. 44 assertions, no browser, about half a second. It found the one real bug
+of the build — a card appended twice on creation, invisible in a browser but
+wrong in the renderer.
+
 ## 10. Accessibility
 
 - Semantic landmarks (`header`, `main`, `section`, `aside`, `footer`), one `h1`.

@@ -12,6 +12,7 @@ commit or a deploy.
 - [ ] `python3 tools/check-haunt-parity.py` passes.
 - [ ] `python3 tools/check-a11y.py` passes.
 - [ ] `python3 tests/test-haunts.py` passes.
+- [ ] `python3 tests/test-dom-smoke.py` passes (44 checks, no browser).
 - [ ] `git status` shows nothing under `.kiro/` heading for deletion, and
       `.gitignore` still does **not** contain `.kiro`.
 

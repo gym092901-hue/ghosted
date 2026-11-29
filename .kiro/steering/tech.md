@@ -53,4 +53,5 @@ fallbacks where they matter.
 python3 tools/check-haunt-parity.py   # the five levels agree everywhere
 python3 tools/check-a11y.py           # labels, live region, ids, imports
 python3 tests/test-haunts.py          # level maths, including generated cases
+python3 tests/test-dom-smoke.py       # optional: drives the modules without a browser
 ```

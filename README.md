@@ -80,6 +80,7 @@ assets/js/main.js       actions, events, timers
 .kiro/hooks/            save-time guards, spec progress, session orientation
 tools/                  parity and accessibility checkers
 tests/test-haunts.py    level maths, incl. generated properties
+tests/test-dom-smoke.py 44 checks driving the real modules without a browser
 docs/                   Kiro write-up and the 3-minute demo script
 ```
 
@@ -107,10 +108,11 @@ workflow.
 python3 tools/check-haunt-parity.py   # the five levels agree across js/css/ui/audio
 python3 tools/check-a11y.py           # labels, live region, id wiring, imports
 python3 tests/test-haunts.py          # 32 checks incl. 3 generated properties
+python3 tests/test-dom-smoke.py       # 44 checks driving the real modules (needs quickjs)
 ```
 
-All three run in under a second, need nothing but Python 3, and are the same
-scripts the Kiro hooks call.
+All four run in about a second and need nothing but Python 3; the last one also
+runs the app's event handlers against a 150-line DOM shim instead of a browser.
 
 ## Accessibility & privacy
 

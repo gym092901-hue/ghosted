@@ -174,7 +174,6 @@ export function renderTasks(container, tasks, now) {
     if (!element) {
       element = createTaskEl(task);
       existing.delete(task.id);
-      container.appendChild(element);
     } else {
       existing.delete(task.id);
     }
